@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blackjack Strategy Trainer - Apprends la strat\u00e9gie de base parfaite</title>
+    <meta name="description" content="Entra\u00eene-toi \u00e0 la strat\u00e9gie de base du Blackjack avec des flash cards interactives. Mains dures, souples, paires : ma\u00eetrise chaque situation face au croupier.">
+    <meta name="keywords" content="blackjack, strat\u00e9gie de base, flash cards, entra\u00eenement, casino, comptage, mains dures, mains souples, paires, trainer">
+    <meta name="author" content="Blackjack Strategy Trainer">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0a0a12">
+    <link rel="canonical" href="https://how6mFccoRYryDAbDya.github.io/blackjack-strategy-trainer/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Blackjack Strategy Trainer">
+    <meta property="og:description" content="Entra\u00eene-toi \u00e0 la strat\u00e9gie de base du Blackjack avec des flash cards interactives. Ma\u00eetrise chaque situation face au croupier.">
+    <meta property="og:url" content="https://how6mFccoRYryDAbDya.github.io/blackjack-strategy-trainer/">
+    <meta property="og:image" content="https://how6mFccoRYryDAbDya.github.io/blackjack-strategy-trainer/og-image.png">
+    <meta property="og:locale" content="fr_FR">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Blackjack Strategy Trainer">
+    <meta name="twitter:description" content="Entra\u00eene-toi \u00e0 la strat\u00e9gie de base du Blackjack avec des flash cards interactives.">
+    <meta name="twitter:image" content="https://how6mFccoRYryDAbDya.github.io/blackjack-strategy-trainer/og-image.png">
+
+    <!-- Favicon emoji -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🃏</text></svg>">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Blackjack Strategy Trainer",
+        "description": "Application interactive pour apprendre la strat\u00e9gie de base parfaite du Blackjack avec des flash cards.",
+        "url": "https://how6mFccoRYryDAbDya.github.io/blackjack-strategy-trainer/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "EUR"
+        },
+        "inLanguage": "fr"
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a0a12 0%, #12121f 50%, #0a0a12 100%);
+            min-height: 100vh;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 42px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: rgba(255,255,255,0.5);
+            font-size: 16px;
+        }
+
+        /* Mode selector */
+        .mode-selector {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mode-btn {
+            padding: 10px 22px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.05);
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .mode-btn:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .mode-btn.active {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            border-color: #3b82f6;
+        }
+
+        /* Main game area */
+        .game-container {
+            background: rgba(20, 30, 45, 0.9);
+            border-radius: 30px;
+            padding: 50px 60px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            text-align: center;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        /* Cards display */
+        .situation {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 80px;
+            margin-bottom: 40px;
+        }
+
+        .hand {
+            text-align: center;
+        }
+
+        .hand-label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+        }
+
+        .card {
+            width: 100px;
+            height: 140px;
+            background: linear-gradient(145deg, #ffffff 0%, #f0f0f0 100%);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 34px;
+            box-shadow: 3px 3px 15px rgba(0,0,0,0.4);
+            margin-left: -30px;
+            position: relative;
+        }
+
+        .card:first-child {
+            margin-left: 0;
+        }
+
+        .card.red {
+            color: #dc2626;
+        }
+
+        .card.black {
+            color: #1a1a2e;
+        }
+
+        .card-suit {
+            font-size: 24px;
+            margin-top: -5px;
+        }
+
+        .vs {
+            font-size: 28px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.3);
+        }
+
+        /* Hand info */
+        .hand-info {
+            margin-bottom: 35px;
+        }
+
+        .hand-type {
+            font-size: 16px;
+            color: #60a5fa;
+            margin-bottom: 5px;
+        }
+
+        .hand-total {
+            font-size: 48px;
+            font-weight: 900;
+        }
+
+        /* Action buttons */
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .action-btn {
+            padding: 16px 32px;
+            font-size: 15px;
+            font-weight: 700;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            min-width: 110px;
+        }
+
+        .action-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .action-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .action-btn kbd {
+            font-size: 10px;
+            opacity: 0.7;
+            font-family: inherit;
+        }
+
+        .action-btn.hit { background: linear-gradient(135deg, #22c55e, #16a34a); color: white; }
+        .action-btn.hit:hover:not(:disabled) { box-shadow: 0 8px 25px rgba(34, 197, 94, 0.4); }
+        .action-btn.stand { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+        .action-btn.stand:hover:not(:disabled) { box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4); }
+        .action-btn.double { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; }
+        .action-btn.double:hover:not(:disabled) { box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4); }
+        .action-btn.split { background: linear-gradient(135deg, #a855f7, #9333ea); color: white; }
+        .action-btn.split:hover:not(:disabled) { box-shadow: 0 8px 25px rgba(168, 85, 247, 0.4); }
+        .action-btn.surrender { background: linear-gradient(135deg, #6b7280, #4b5563); color: white; }
+        .action-btn.surrender:hover:not(:disabled) { box-shadow: 0 8px 25px rgba(107, 114, 128, 0.4); }
+
+        /* Focus styles */
+        .action-btn:focus-visible, .mode-btn:focus-visible, .reset-btn:focus-visible,
+        .sidebar-toggle:focus-visible, .lang-toggle:focus-visible, .coffee-btn:focus-visible {
+            outline: 2px solid #60a5fa;
+            outline-offset: 2px;
+        }
+
+        /* Feedback */
+        .feedback {
+            min-height: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feedback-result {
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 5px;
+            animation: popIn 0.3s ease;
+        }
+
+        .feedback-result.correct {
+            color: #22c55e;
+        }
+
+        .feedback-result.wrong {
+            color: #ef4444;
+        }
+
+        .feedback-detail {
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes dealIn {
+            from { transform: translateY(-20px) rotate(-5deg); opacity: 0; }
+            to { transform: translateY(0) rotate(0); opacity: 1; }
+        }
+
+        .card { animation: dealIn 0.35s ease-out; }
+        .card:nth-child(2) { animation-delay: 0.1s; animation-fill-mode: both; }
+
+        @keyframes glowCorrect {
+            0% { box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+            50% { box-shadow: 0 0 40px rgba(34, 197, 94, 0.3), 0 20px 60px rgba(0,0,0,0.5); }
+            100% { box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+        }
+
+        @keyframes glowWrong {
+            0% { box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+            50% { box-shadow: 0 0 40px rgba(239, 68, 68, 0.3), 0 20px 60px rgba(0,0,0,0.5); }
+            100% { box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+        }
+
+        .game-container.glow-correct { animation: glowCorrect 0.6s ease; }
+        .game-container.glow-wrong { animation: glowWrong 0.6s ease; }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 900;
+            color: #60a5fa;
+        }
+
+        .stat-value.streak {
+            color: #f59e0b;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Strategy sidebar toggle */
+        .sidebar-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 16px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+
+        .sidebar-toggle:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .sidebar-toggle.active {
+            background: #3b82f6;
+            border-color: #3b82f6;
+        }
+
+        /* Strategy panel */
+        .strategy-panel {
+            position: fixed;
+            top: 70px;
+            right: 20px;
+            width: 320px;
+            background: rgba(15, 20, 30, 0.98);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            display: none;
+            max-height: calc(100vh - 100px);
+            overflow-y: auto;
+        }
+
+        .strategy-panel.show {
+            display: block;
+        }
+
+        .strategy-panel::-webkit-scrollbar { width: 6px; }
+        .strategy-panel::-webkit-scrollbar-track { background: transparent; }
+        .strategy-panel::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+        .strategy-panel::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+        .strategy-panel { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.15) transparent; }
+
+        .strategy-panel h2 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #60a5fa;
+        }
+
+        .mini-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10px;
+            margin-bottom: 15px;
+        }
+
+        .mini-table th, .mini-table td {
+            padding: 4px 2px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .mini-table th {
+            background: rgba(255,255,255,0.1);
+            font-weight: 600;
+        }
+
+        .mini-table .row-header {
+            background: rgba(255,255,255,0.05);
+            font-weight: 600;
+        }
+
+        .mini-table .hit { background: rgba(34, 197, 94, 0.3); }
+        .mini-table .stand { background: rgba(239, 68, 68, 0.3); }
+        .mini-table .double { background: rgba(245, 158, 11, 0.3); }
+        .mini-table .split { background: rgba(168, 85, 247, 0.3); }
+        .mini-table .surrender { background: rgba(107, 114, 128, 0.3); }
+
+        /* Legend */
+        .legend {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+            font-size: 10px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+
+        /* Current situation highlight */
+        .current-highlight {
+            background: rgba(255,255,255,0.15);
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+            display: none;
+        }
+
+        .current-highlight.show {
+            display: block;
+        }
+
+        .current-highlight .recommendation {
+            font-size: 18px;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+
+        /* Reset button */
+        .reset-btn {
+            margin-top: 15px;
+            padding: 8px 16px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: rgba(255,255,255,0.6);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .reset-btn:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        /* Buy me a coffee */
+        .coffee-btn {
+            margin-top: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #FF813F, #FF5F5F);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 129, 63, 0.3);
+        }
+
+        .coffee-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 129, 63, 0.4);
+        }
+
+        .coffee-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Language toggle */
+        .lang-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 8px 14px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .lang-toggle:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header { margin-top: 40px; }
+            .header h1 { font-size: 28px; }
+            .header p { font-size: 14px; }
+
+            .game-container {
+                padding: 30px 20px;
+                border-radius: 20px;
+            }
+
+            .situation { gap: 40px; }
+
+            .card {
+                width: 75px;
+                height: 105px;
+                font-size: 26px;
+            }
+
+            .card-suit { font-size: 20px; }
+            .hand-total { font-size: 36px; }
+
+            .action-btn {
+                padding: 14px 18px;
+                font-size: 13px;
+                min-width: 85px;
+                min-height: 48px;
+            }
+
+            .stats {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            .stat-value { font-size: 26px; }
+            .stat-label { font-size: 10px; }
+
+            .lang-toggle {
+                top: 10px;
+                left: 10px;
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+
+            .sidebar-toggle {
+                top: 10px;
+                right: 10px;
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+
+            .strategy-panel {
+                width: calc(100% - 20px);
+                right: 10px;
+                left: 10px;
+                top: 50px;
+            }
+
+            .mode-selector { gap: 8px; }
+            .mode-btn { padding: 8px 14px; font-size: 12px; }
+
+            .coffee-btn { font-size: 12px; padding: 8px 16px; }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 12px 8px; }
+            .header { margin-top: 35px; }
+            .header h1 { font-size: 22px; }
+            .header p { font-size: 12px; }
+
+            .situation { gap: 20px; }
+            .card { width: 60px; height: 84px; font-size: 20px; margin-left: -18px; border-radius: 8px; }
+            .card-suit { font-size: 15px; }
+            .hand-total { font-size: 28px; }
+            .hand-info { margin-bottom: 20px; }
+            .vs { font-size: 18px; }
+
+            .actions { gap: 6px; }
+            .action-btn { padding: 12px 12px; font-size: 11px; min-width: 65px; min-height: 44px; }
+
+            .stats { gap: 8px; }
+            .stat { min-width: 50px; }
+            .stat-value { font-size: 20px; }
+            .stat-label { font-size: 9px; letter-spacing: 0; }
+
+            .game-container { padding: 20px 15px; border-radius: 16px; }
+            .mode-selector { gap: 6px; margin-bottom: 15px; }
+            .mode-btn { padding: 6px 10px; font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+    <button type="button" class="lang-toggle" id="lang-toggle" onclick="toggleLang()" aria-label="Switch language">EN</button>
+
+    <main>
+    <header class="header">
+        <h1>Blackjack Strategy Trainer</h1>
+        <p id="subtitle">Apprends la stratégie de base parfaite</p>
+        <a class="coffee-btn" href="https://buymeacoffee.com/pop5ss" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.216 6.415l-.132-.666c-.119-.598-.388-1.163-1.001-1.379-.197-.069-.42-.098-.57-.241-.152-.143-.196-.366-.231-.572-.065-.378-.125-.756-.192-1.133-.057-.325-.102-.69-.25-.987-.195-.4-.597-.634-.996-.788a5.723 5.723 0 00-.626-.194c-1-.263-2.05-.36-3.077-.416a25.834 25.834 0 00-3.7.062c-.915.083-1.88.184-2.75.5-.318.116-.646.256-.888.501-.297.302-.393.77-.177 1.146.154.267.415.456.692.58.36.162.737.284 1.123.366 1.075.238 2.189.331 3.287.37 1.218.05 2.437.01 3.65-.118.299-.033.598-.073.896-.119.352-.054.578-.513.474-.834-.124-.383-.457-.531-.834-.473-.466.074-.96.108-1.382.146-1.177.08-2.358.082-3.536.006a22.228 22.228 0 01-1.157-.107c-.086-.01-.18-.025-.258-.036-.243-.036-.484-.08-.724-.13-.111-.027-.111-.185 0-.212h.005c.277-.06.557-.108.838-.147h.002c.131-.009.263-.032.394-.048a25.076 25.076 0 013.426-.12c.674.019 1.347.062 2.014.13l.04.005a6.544 6.544 0 011.082.18c.45.12.464.18.397.605-.22.14-.584.292-.863.38-.588.186-1.193.32-1.81.41a19.5 19.5 0 01-3.517.198c-.7-.03-1.4-.09-2.09-.2a11.197 11.197 0 01-.932-.19c-.37-.09-.73-.2-1.08-.35a2.29 2.29 0 01-.38-.2c-.08-.06-.15-.12-.23-.18a.77.77 0 01-.08-.12c-.02-.04-.03-.1-.03-.15s.01-.09.03-.12c.05-.08.12-.14.2-.18.25-.12.52-.17.79-.2a15.39 15.39 0 012.17-.14c.89-.02 1.78.01 2.67.08.23.02.47.04.7.08.2.03.2-.23 0-.26a22.27 22.27 0 00-1.72-.14c-.85-.04-1.71-.05-2.56-.02-.45.02-.9.05-1.34.1-.22.03-.44.06-.66.12-.17.04-.37.11-.5.26-.18.18-.2.48-.03.69.14.16.34.25.55.32.29.1.59.17.9.22.67.11 1.35.17 2.03.2.79.04 1.57.04 2.36.01.67-.03 1.33-.09 1.99-.19.76-.12 1.5-.3 2.2-.57.3-.12.59-.26.84-.44.17-.13.3-.29.38-.47.1-.23.1-.49.03-.72zM7.787 14.502H4.707a.685.685 0 01-.684-.685V8.382a.686.686 0 01.684-.685h3.08a.686.686 0 01.685.685v5.435a.685.685 0 01-.685.685zm12.296-3.862c0 1.89-.61 3.39-1.83 4.5l-.622 5.422c-.105.927-.907 1.632-1.84 1.632H8.21c-.932 0-1.735-.705-1.84-1.632l-.622-5.422c-1.22-1.11-1.83-2.61-1.83-4.5 0-3.49 2.85-6.335 6.33-6.335 3.48 0 6.335 2.845 6.335 6.335z"/></svg>
+            Buy me a coffee
+        </a>
+    </header>
+
+    <div class="mode-selector" id="mode-selector">
+        <button type="button" class="mode-btn active" data-mode="all" onclick="setMode('all')">Toutes</button>
+        <button type="button" class="mode-btn" data-mode="hard" onclick="setMode('hard')">Dures</button>
+        <button type="button" class="mode-btn" data-mode="soft" onclick="setMode('soft')">Souples</button>
+        <button type="button" class="mode-btn" data-mode="pairs" onclick="setMode('pairs')">Paires</button>
+        <button type="button" class="mode-btn" data-mode="hard12-16" onclick="setMode('hard12-16')">Dures 12-16</button>
+        <button type="button" class="mode-btn" data-mode="double" onclick="setMode('double')">Doubles</button>
+    </div>
+
+    <div class="game-container">
+        <div class="situation">
+            <div class="hand">
+                <div class="hand-label">Toi</div>
+                <div class="cards" id="player-cards"></div>
+            </div>
+            <div class="vs">VS</div>
+            <div class="hand">
+                <div class="hand-label">Croupier</div>
+                <div class="cards" id="dealer-cards"></div>
+            </div>
+        </div>
+
+        <div class="hand-info">
+            <div class="hand-type" id="hand-type">Main Dure</div>
+            <div class="hand-total" id="hand-total">16</div>
+        </div>
+
+        <div class="actions" id="actions">
+            <button type="button" class="action-btn hit" onclick="answer('H')">Tirer<kbd>H</kbd></button>
+            <button type="button" class="action-btn stand" onclick="answer('S')">Rester<kbd>S</kbd></button>
+            <button type="button" class="action-btn double" onclick="answer('D')">Doubler<kbd>D</kbd></button>
+            <button type="button" class="action-btn split" id="split-btn" onclick="answer('P')">Séparer<kbd>P</kbd></button>
+            <button type="button" class="action-btn surrender" id="surrender-btn" onclick="answer('R')">Abandon<kbd>R</kbd></button>
+        </div>
+
+        <div class="feedback" id="feedback"></div>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value" id="stat-correct">0</div>
+                <div class="stat-label">Correct</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="stat-total">0</div>
+                <div class="stat-label">Total</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="stat-percent">-</div>
+                <div class="stat-label">Précision</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value streak" id="stat-streak">0</div>
+                <div class="stat-label">Streak 🔥</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="stat-best" style="color: #a78bfa;">0</div>
+                <div class="stat-label">Best</div>
+            </div>
+        </div>
+
+        <button type="button" class="reset-btn" onclick="resetStats()">Réinitialiser stats</button>
+    </div>
+
+    </main>
+
+    <button type="button" class="sidebar-toggle" id="sidebar-toggle" onclick="toggleStrategy()" aria-label="Toggle strategy panel">📊 Stratégie</button>
+
+    <aside class="strategy-panel" id="strategy-panel" aria-label="Strategy reference tables">
+        <div class="current-highlight" id="current-highlight">
+            <div id="highlight-situation"></div>
+            <div class="recommendation" id="highlight-recommendation"></div>
+        </div>
+
+        <div class="legend" role="list" aria-label="Legend">
+            <div class="legend-item" role="listitem"><div class="legend-color" style="background: rgba(34, 197, 94, 0.5);"></div><strong>H</strong> Tirer</div>
+            <div class="legend-item" role="listitem"><div class="legend-color" style="background: rgba(239, 68, 68, 0.5);"></div><strong>S</strong> Rester</div>
+            <div class="legend-item" role="listitem"><div class="legend-color" style="background: rgba(245, 158, 11, 0.5);"></div><strong>D</strong> Doubler</div>
+            <div class="legend-item" role="listitem"><div class="legend-color" style="background: rgba(168, 85, 247, 0.5);"></div><strong>P</strong> Séparer</div>
+            <div class="legend-item" role="listitem"><div class="legend-color" style="background: rgba(107, 114, 128, 0.5);"></div><strong>R</strong> Abandon</div>
+        </div>
+
+        <h2>Mains Dures</h2>
+        <table class="mini-table" id="hard-table"></table>
+
+        <h2>Mains Souples</h2>
+        <table class="mini-table" id="soft-table"></table>
+
+        <h2>Paires</h2>
+        <table class="mini-table" id="pair-table"></table>
+    </aside>
+
+    <script>
+        // === TRADUCTIONS ===
+        const translations = {
+            fr: {
+                subtitle: 'Apprends la strat\u00e9gie de base parfaite',
+                modes: { all: 'Toutes', hard: 'Dures', soft: 'Souples', pairs: 'Paires', 'hard12-16': 'Dures 12-16', double: 'Doubles' },
+                you: 'Toi',
+                dealer: 'Croupier',
+                handTypes: { hard: 'Main Dure', soft: 'Main Souple', pair: 'Paire' },
+                actions: { H: 'Tirer', S: 'Rester', D: 'Doubler', P: 'S\u00e9parer', R: 'Abandon' },
+                actionNames: { H: 'H - Tirer', S: 'S - Rester', D: 'D - Doubler', P: 'P - S\u00e9parer', R: 'R - Abandon' },
+                correct: '\u2713 Correct!',
+                incorrect: '\u2717 Incorrect',
+                correctAnswer: 'La bonne r\u00e9ponse \u00e9tait :',
+                statLabels: { correct: 'Correct', total: 'Total', accuracy: 'Pr\u00e9cision', streak: 'Streak', best: 'Record' },
+                resetStats: 'R\u00e9initialiser stats',
+                strategy: 'Strat\u00e9gie',
+                legendHit: 'Tirer', legendStand: 'Rester', legendDouble: 'Doubler', legendSplit: 'S\u00e9parer', legendSurrender: 'Abandon',
+                hardHands: 'Mains Dures',
+                softHands: 'Mains Souples',
+                pairs: 'Paires',
+                pairOf: 'Paire de',
+                coffee: 'Buy me a coffee'
+            },
+            en: {
+                subtitle: 'Learn the perfect basic strategy',
+                modes: { all: 'All', hard: 'Hard', soft: 'Soft', pairs: 'Pairs', 'hard12-16': 'Hard 12-16', double: 'Doubles' },
+                you: 'You',
+                dealer: 'Dealer',
+                handTypes: { hard: 'Hard Hand', soft: 'Soft Hand', pair: 'Pair' },
+                actions: { H: 'Hit', S: 'Stand', D: 'Double', P: 'Split', R: 'Surrender' },
+                actionNames: { H: 'H - Hit', S: 'S - Stand', D: 'D - Double', P: 'P - Split', R: 'R - Surrender' },
+                correct: '\u2713 Correct!',
+                incorrect: '\u2717 Incorrect',
+                correctAnswer: 'The correct answer was:',
+                statLabels: { correct: 'Correct', total: 'Total', accuracy: 'Accuracy', streak: 'Streak', best: 'Best' },
+                resetStats: 'Reset stats',
+                strategy: 'Strategy',
+                legendHit: 'Hit', legendStand: 'Stand', legendDouble: 'Double', legendSplit: 'Split', legendSurrender: 'Surrender',
+                hardHands: 'Hard Hands',
+                softHands: 'Soft Hands',
+                pairs: 'Pairs',
+                pairOf: 'Pair of',
+                coffee: 'Buy me a coffee'
+            }
+        };
+
+        let currentLang = (navigator.language || 'fr').startsWith('fr') ? 'fr' : 'en';
+
+        function t(key) {
+            return translations[currentLang][key];
+        }
+
+        // === STRAT\u00c9GIE DE BASE ===
+        const hardStrategy = {
+            5:  ['H','H','H','H','H','H','H','H','H','H'],
+            6:  ['H','H','H','H','H','H','H','H','H','H'],
+            7:  ['H','H','H','H','H','H','H','H','H','H'],
+            8:  ['H','H','H','H','H','H','H','H','H','H'],
+            9:  ['H','D','D','D','D','H','H','H','H','H'],
+            10: ['D','D','D','D','D','D','D','D','H','H'],
+            11: ['D','D','D','D','D','D','D','D','D','D'],
+            12: ['H','H','S','S','S','H','H','H','H','H'],
+            13: ['S','S','S','S','S','H','H','H','H','H'],
+            14: ['S','S','S','S','S','H','H','H','H','H'],
+            15: ['S','S','S','S','S','H','H','H','Rh','H'],
+            16: ['S','S','S','S','S','H','H','Rh','Rh','Rh'],
+            17: ['S','S','S','S','S','S','S','S','S','S'],
+            18: ['S','S','S','S','S','S','S','S','S','S'],
+            19: ['S','S','S','S','S','S','S','S','S','S'],
+            20: ['S','S','S','S','S','S','S','S','S','S'],
+            21: ['S','S','S','S','S','S','S','S','S','S']
+        };
+
+        const softStrategy = {
+            2: ['H','H','H','D','D','H','H','H','H','H'],
+            3: ['H','H','H','D','D','H','H','H','H','H'],
+            4: ['H','H','D','D','D','H','H','H','H','H'],
+            5: ['H','H','D','D','D','H','H','H','H','H'],
+            6: ['H','D','D','D','D','H','H','H','H','H'],
+            7: ['S','Ds','Ds','Ds','Ds','S','S','H','H','H'],
+            8: ['S','S','S','S','S','S','S','S','S','S'],
+            9: ['S','S','S','S','S','S','S','S','S','S']
+        };
+
+        const pairStrategy = {
+            2:  ['P','P','P','P','P','P','H','H','H','H'],
+            3:  ['P','P','P','P','P','P','H','H','H','H'],
+            4:  ['H','H','H','P','P','H','H','H','H','H'],
+            5:  ['D','D','D','D','D','D','D','D','H','H'],
+            6:  ['P','P','P','P','P','H','H','H','H','H'],
+            7:  ['P','P','P','P','P','P','H','H','H','H'],
+            8:  ['P','P','P','P','P','P','P','P','P','Rp'],
+            9:  ['P','P','P','P','P','S','P','P','S','S'],
+            10: ['S','S','S','S','S','S','S','S','S','S'],
+            11: ['P','P','P','P','P','P','P','P','P','P']
+        };
+
+        // === \u00c9TAT ===
+        let mode = 'all';
+        let stats = loadStats();
+        let currentHand = null;
+        let currentDealer = null;
+        let lastHandKey = null;
+        let waiting = false;
+
+        function loadStats() {
+            try {
+                const saved = localStorage.getItem('bj-trainer-stats');
+                if (saved) return JSON.parse(saved);
+            } catch(e) {}
+            return { correct: 0, total: 0, streak: 0, maxStreak: 0 };
+        }
+
+        function saveStats() {
+            try { localStorage.setItem('bj-trainer-stats', JSON.stringify(stats)); } catch(e) {}
+        }
+
+        // === G\u00c9N\u00c9RATION DES MAINS ===
+        function randomSuit() {
+            return ['\u2660', '\u2665', '\u2666', '\u2663'][Math.floor(Math.random() * 4)];
+        }
+
+        function makeCard(value) {
+            return { value: String(value), suit: randomSuit() };
+        }
+
+        function getCardValue(card) {
+            if (card.value === 'A') return 11;
+            if (['K', 'Q', 'J'].includes(card.value)) return 10;
+            return parseInt(card.value);
+        }
+
+        function getHandValue(cards) {
+            let value = 0;
+            let aces = 0;
+            for (let card of cards) {
+                value += getCardValue(card);
+                if (card.value === 'A') aces++;
+            }
+            while (value > 21 && aces > 0) {
+                value -= 10;
+                aces--;
+            }
+            return value;
+        }
+
+        function isSoft(cards) {
+            let value = 0;
+            let aces = 0;
+            for (let card of cards) {
+                value += getCardValue(card);
+                if (card.value === 'A') aces++;
+            }
+            return aces > 0 && value <= 21;
+        }
+
+        function isPair(cards) {
+            return cards.length === 2 && getCardValue(cards[0]) === getCardValue(cards[1]);
+        }
+
+        function generateHand() {
+            if (mode === 'hard') {
+                const combos = [
+                    ['2','3'], ['2','4'], ['2','5'], ['2','6'], ['2','7'], ['2','8'], ['2','9'], ['2','10'],
+                    ['3','4'], ['3','5'], ['3','6'], ['3','7'], ['3','8'], ['3','9'], ['3','10'],
+                    ['4','5'], ['4','6'], ['4','7'], ['4','8'], ['4','9'], ['4','10'],
+                    ['5','6'], ['5','7'], ['5','8'], ['5','9'], ['5','10'],
+                    ['6','7'], ['6','8'], ['6','9'], ['6','10'],
+                    ['7','8'], ['7','9'], ['7','10'],
+                    ['8','9']
+                ];
+                const c = combos[Math.floor(Math.random() * combos.length)];
+                return [makeCard(c[0]), makeCard(c[1])];
+            }
+
+            if (mode === 'soft') {
+                const seconds = ['2','3','4','5','6','7','8','9'];
+                return [makeCard('A'), makeCard(seconds[Math.floor(Math.random() * seconds.length)])];
+            }
+
+            if (mode === 'pairs') {
+                const vals = ['2','3','4','5','6','7','8','9','10','A'];
+                const v = vals[Math.floor(Math.random() * vals.length)];
+                if (v === '10') {
+                    const faces = ['10','J','Q','K'];
+                    const f = faces[Math.floor(Math.random() * 4)];
+                    return [makeCard(f), makeCard(f)];
+                }
+                return [makeCard(v), makeCard(v)];
+            }
+
+            if (mode === 'hard12-16') {
+                const combos = [
+                    ['2','10'], ['3','9'], ['4','8'], ['5','7'],
+                    ['3','10'], ['4','9'], ['5','8'], ['6','7'],
+                    ['4','10'], ['5','9'], ['6','8'],
+                    ['5','10'], ['6','9'], ['7','8'],
+                    ['6','10'], ['7','9']
+                ];
+                const c = combos[Math.floor(Math.random() * combos.length)];
+                const cards = c.map(v => {
+                    if (v === '10' && Math.random() > 0.5) {
+                        return makeCard(['10','J','Q','K'][Math.floor(Math.random() * 4)]);
+                    }
+                    return makeCard(v);
+                });
+                return cards;
+            }
+
+            if (mode === 'double') {
+                const combos = [
+                    ['4','5'], ['3','6'], ['2','7'],
+                    ['4','6'], ['3','7'], ['2','8'], ['5','5'],
+                    ['5','6'], ['4','7'], ['3','8'], ['2','9'],
+                    ['A','2'], ['A','3'], ['A','4'], ['A','5'], ['A','6'], ['A','7']
+                ];
+                const c = combos[Math.floor(Math.random() * combos.length)];
+                return [makeCard(c[0]), makeCard(c[1])];
+            }
+
+            const allHands = [
+                ['2','6'], ['3','5'], ['4','4'],
+                ['2','7'], ['3','6'], ['4','5'],
+                ['4','6'], ['3','7'], ['2','8'],
+                ['5','6'], ['4','7'], ['3','8'], ['2','9'],
+                ['2','10'], ['3','9'], ['4','8'], ['5','7'],
+                ['3','10'], ['4','9'], ['5','8'], ['6','7'],
+                ['4','10'], ['5','9'], ['6','8'],
+                ['5','10'], ['6','9'], ['7','8'],
+                ['6','10'], ['7','9'],
+                ['7','10'], ['8','9'],
+                ['A','2'], ['A','3'], ['A','4'], ['A','5'], ['A','6'], ['A','7'], ['A','8'], ['A','9'],
+                ['2','2'], ['3','3'], ['4','4'], ['5','5'], ['6','6'],
+                ['7','7'], ['8','8'], ['9','9'], ['10','10'], ['A','A']
+            ];
+            const c = allHands[Math.floor(Math.random() * allHands.length)];
+            const cards = c.map(v => {
+                if (v === '10' && Math.random() > 0.5) {
+                    return makeCard(['10','J','Q','K'][Math.floor(Math.random() * 4)]);
+                }
+                return makeCard(v);
+            });
+            return cards;
+        }
+
+        function generateDealer() {
+            const vals = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
+            return makeCard(vals[Math.floor(Math.random() * vals.length)]);
+        }
+
+        // === STRAT\u00c9GIE ===
+        function getOptimalAction(hand, dealer) {
+            const dealerIndex = getCardValue(dealer) === 11 ? 9 : getCardValue(dealer) - 2;
+
+            if (isPair(hand)) {
+                const pairVal = getCardValue(hand[0]);
+                return pairStrategy[pairVal][dealerIndex];
+            }
+
+            if (isSoft(hand)) {
+                const total = getHandValue(hand);
+                const softVal = total - 11;
+                if (softStrategy[softVal]) {
+                    return softStrategy[softVal][dealerIndex];
+                }
+                return 'S';
+            }
+
+            const total = getHandValue(hand);
+            if (hardStrategy[total]) {
+                return hardStrategy[total][dealerIndex];
+            }
+            return total <= 11 ? 'H' : 'S';
+        }
+
+        function normalizeAction(action) {
+            if (action.startsWith('R')) return 'R';
+            if (action === 'Ds') return 'D';
+            return action;
+        }
+
+        // === RENDU ===
+        function renderCard(card) {
+            const isRed = card.suit === '\u2665' || card.suit === '\u2666';
+            const suitName = {'\u2660':'spades','\u2665':'hearts','\u2666':'diamonds','\u2663':'clubs'}[card.suit];
+            return `<div class="card ${isRed ? 'red' : 'black'}" aria-label="${card.value} of ${suitName}">
+                <span>${card.value}</span>
+                <span class="card-suit">${card.suit}</span>
+            </div>`;
+        }
+
+        function render() {
+            document.getElementById('player-cards').innerHTML = currentHand.map(renderCard).join('');
+            document.getElementById('dealer-cards').innerHTML = renderCard(currentDealer);
+
+            const total = getHandValue(currentHand);
+            const ht = t('handTypes');
+            let type = ht.hard;
+            if (isPair(currentHand)) type = ht.pair;
+            else if (isSoft(currentHand)) type = ht.soft;
+
+            document.getElementById('hand-type').textContent = type;
+            document.getElementById('hand-total').textContent = total;
+
+            document.getElementById('split-btn').disabled = !isPair(currentHand);
+
+            updateHighlight();
+        }
+
+        function updateStats() {
+            document.getElementById('stat-correct').textContent = stats.correct;
+            document.getElementById('stat-total').textContent = stats.total;
+            document.getElementById('stat-percent').textContent = stats.total > 0
+                ? Math.round(stats.correct / stats.total * 100) + '%'
+                : '-';
+            document.getElementById('stat-streak').textContent = stats.streak;
+            const bestEl = document.getElementById('stat-best');
+            if (bestEl) bestEl.textContent = stats.maxStreak;
+            saveStats();
+        }
+
+        function updateHighlight() {
+            const panel = document.getElementById('current-highlight');
+            const optimal = getOptimalAction(currentHand, currentDealer);
+            const actionNames = t('actionNames');
+
+            const total = getHandValue(currentHand);
+            let handDesc = isPair(currentHand) ? `${t('pairOf')} ${currentHand[0].value}` :
+                          isSoft(currentHand) ? `Soft ${total}` : `Hard ${total}`;
+
+            document.getElementById('highlight-situation').textContent =
+                `${handDesc} vs ${currentDealer.value}`;
+            document.getElementById('highlight-recommendation').textContent =
+                actionNames[normalizeAction(optimal)];
+
+            panel.classList.add('show');
+        }
+
+        // === ACTIONS ===
+        function answer(action) {
+            if (waiting) return;
+
+            const optimal = getOptimalAction(currentHand, currentDealer);
+            const normalizedOptimal = normalizeAction(optimal);
+            const isCorrect = action === normalizedOptimal ||
+                             (action === 'H' && optimal === 'Rh') ||
+                             (action === 'S' && optimal === 'Rs') ||
+                             (action === 'H' && optimal === 'Ds') ||
+                             (action === 'D' && optimal === 'Ds');
+
+            stats.total++;
+            if (isCorrect) {
+                stats.correct++;
+                stats.streak++;
+                if (stats.streak > stats.maxStreak) stats.maxStreak = stats.streak;
+            } else {
+                stats.streak = 0;
+            }
+
+            const actionNames = t('actionNames');
+            const feedback = document.getElementById('feedback');
+            const gc = document.querySelector('.game-container');
+
+            gc.classList.remove('glow-correct', 'glow-wrong');
+            void gc.offsetWidth;
+
+            if (isCorrect) {
+                feedback.innerHTML = `<div class="feedback-result correct">${t('correct')}</div>`;
+                gc.classList.add('glow-correct');
+            } else {
+                feedback.innerHTML = `
+                    <div class="feedback-result wrong">${t('incorrect')}</div>
+                    <div class="feedback-detail">${t('correctAnswer')} ${actionNames[normalizedOptimal]}</div>
+                `;
+                gc.classList.add('glow-wrong');
+            }
+
+            updateStats();
+            waiting = true;
+
+            setTimeout(() => {
+                newHand();
+            }, isCorrect ? 800 : 1500);
+        }
+
+        function handKey(hand, dealer) {
+            const vals = hand.map(c => c.value).sort().join(',');
+            return `${vals}:${dealer.value}`;
+        }
+
+        function newHand() {
+            waiting = false;
+            let attempts = 0;
+            do {
+                currentHand = generateHand();
+                currentDealer = generateDealer();
+                attempts++;
+            } while (handKey(currentHand, currentDealer) === lastHandKey && attempts < 10);
+            lastHandKey = handKey(currentHand, currentDealer);
+            document.getElementById('feedback').innerHTML = '';
+            document.querySelector('.game-container').classList.remove('glow-correct', 'glow-wrong');
+            render();
+        }
+
+        function setMode(newMode) {
+            mode = newMode;
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.mode === newMode);
+            });
+            newHand();
+        }
+
+        function resetStats() {
+            stats = { correct: 0, total: 0, streak: 0, maxStreak: 0 };
+            updateStats();
+            saveStats();
+        }
+
+        function toggleStrategy() {
+            const panel = document.getElementById('strategy-panel');
+            const btn = document.getElementById('sidebar-toggle');
+            panel.classList.toggle('show');
+            btn.classList.toggle('active');
+        }
+
+        // === LANGUE ===
+        function toggleLang() {
+            currentLang = currentLang === 'fr' ? 'en' : 'fr';
+            document.getElementById('lang-toggle').textContent = currentLang === 'fr' ? 'EN' : 'FR';
+            document.documentElement.lang = currentLang;
+            applyLanguage();
+        }
+
+        function applyLanguage() {
+            document.getElementById('subtitle').textContent = t('subtitle');
+
+            // Mode buttons
+            const modes = t('modes');
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.textContent = modes[btn.dataset.mode];
+            });
+
+            // Hand labels
+            document.querySelectorAll('.hand-label')[0].textContent = t('you');
+            document.querySelectorAll('.hand-label')[1].textContent = t('dealer');
+
+            // Action buttons
+            const actions = t('actions');
+            document.querySelector('.action-btn.hit').innerHTML = `${actions.H}<kbd>H</kbd>`;
+            document.querySelector('.action-btn.stand').innerHTML = `${actions.S}<kbd>S</kbd>`;
+            document.querySelector('.action-btn.double').innerHTML = `${actions.D}<kbd>D</kbd>`;
+            document.querySelector('.action-btn.split').innerHTML = `${actions.P}<kbd>P</kbd>`;
+            document.querySelector('.action-btn.surrender').innerHTML = `${actions.R}<kbd>R</kbd>`;
+
+            // Stat labels
+            const sl = t('statLabels');
+            const labels = document.querySelectorAll('.stat-label');
+            labels[0].textContent = sl.correct;
+            labels[1].textContent = sl.total;
+            labels[2].textContent = sl.accuracy;
+            labels[3].innerHTML = sl.streak + ' \uD83D\uDD25';
+            if (labels[4]) labels[4].textContent = sl.best;
+
+            // Reset button
+            document.querySelector('.reset-btn').textContent = t('resetStats');
+
+            // Strategy panel
+            document.getElementById('sidebar-toggle').innerHTML = '\uD83D\uDCCA ' + t('strategy');
+
+            // Legend
+            const legendItems = document.querySelectorAll('.legend-item');
+            const legendKeys = ['legendHit', 'legendStand', 'legendDouble', 'legendSplit', 'legendSurrender'];
+            const legendLetters = ['H', 'S', 'D', 'P', 'R'];
+            legendItems.forEach((item, i) => {
+                const colorDiv = item.querySelector('.legend-color').outerHTML;
+                item.innerHTML = `${colorDiv}<strong>${legendLetters[i]}</strong> ${t(legendKeys[i])}`;
+            });
+
+            // Table headings
+            const tableHeadings = document.querySelectorAll('.strategy-panel h2');
+            tableHeadings[0].textContent = t('hardHands');
+            tableHeadings[1].textContent = t('softHands');
+            tableHeadings[2].textContent = t('pairs');
+
+            // Re-render current hand with new translations
+            if (currentHand) render();
+        }
+
+        // === TABLES DE STRAT\u00c9GIE ===
+        function generateTables() {
+            const headers = ['2','3','4','5','6','7','8','9','10','A'];
+
+            function getCellClass(action) {
+                if (action.startsWith('R')) return 'surrender';
+                switch(action) {
+                    case 'H': return 'hit';
+                    case 'S': return 'stand';
+                    case 'D': case 'Ds': return 'double';
+                    case 'P': return 'split';
+                    default: return '';
+                }
+            }
+
+            function getSymbol(action) {
+                if (action.startsWith('R')) return 'R';
+                switch(action) {
+                    case 'H': return 'H';
+                    case 'S': return 'S';
+                    case 'D': case 'Ds': return 'D';
+                    case 'P': return 'P';
+                    default: return action;
+                }
+            }
+
+            function createTable(id, data, labels) {
+                let html = '<tr><th></th>' + headers.map(h => `<th>${h}</th>`).join('') + '</tr>';
+                labels.forEach((label, i) => {
+                    html += `<tr><td class="row-header">${label}</td>`;
+                    data[i].forEach(action => {
+                        html += `<td class="${getCellClass(action)}">${getSymbol(action)}</td>`;
+                    });
+                    html += '</tr>';
+                });
+                document.getElementById(id).innerHTML = html;
+            }
+
+            const hardRows = [], hardLabels = [];
+            for (let i = 5; i <= 20; i++) {
+                hardRows.push(hardStrategy[i]);
+                hardLabels.push(i);
+            }
+            createTable('hard-table', hardRows, hardLabels);
+
+            const softRows = [], softLabels = [];
+            for (let i = 2; i <= 9; i++) {
+                softRows.push(softStrategy[i]);
+                softLabels.push(`A+${i}`);
+            }
+            createTable('soft-table', softRows, softLabels);
+
+            const pairRows = [], pairLabels = [];
+            [2,3,4,5,6,7,8,9,10,11].forEach(v => {
+                pairRows.push(pairStrategy[v]);
+                pairLabels.push(v === 11 ? 'A-A' : `${v}-${v}`);
+            });
+            createTable('pair-table', pairRows, pairLabels);
+        }
+
+        // === CLAVIER ===
+        document.addEventListener('keydown', (e) => {
+            if (waiting) return;
+
+            const key = e.key.toLowerCase();
+            if (key === 'h') answer('H');
+            else if (key === 's') answer('S');
+            else if (key === 'd') answer('D');
+            else if (key === 'p' && isPair(currentHand)) answer('P');
+            else if (key === 'r') answer('R');
+        });
+
+        // === INIT ===
+        document.getElementById('lang-toggle').textContent = currentLang === 'fr' ? 'EN' : 'FR';
+        generateTables();
+        newHand();
+        updateStats();
+        applyLanguage();
+    </script>
+</body>
+</html>
