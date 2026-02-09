@@ -2,7 +2,7 @@
 
 Entraîne-toi à la stratégie de base parfaite du Blackjack avec des flash cards interactives.
 
-**[Essayer en ligne](https://how6mFccoRYryDAbDya.github.io/blackjack-strategy-trainer/)**
+**[Essayer en ligne](https://bjstrategy.app/)**
 
 <a href="https://buymeacoffee.com/pop5ss" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="50"></a>
 
@@ -40,7 +40,7 @@ C'est un fichier HTML statique unique, aucun build nécessaire.
 Pour déployer sur GitHub Pages :
 1. Push le repo sur GitHub
 2. Settings > Pages > Source : `main` branch, dossier `/ (root)`
-3. Le site sera disponible à `https://how6mFccoRYryDAbDya.github.io/blackjack-strategy-trainer/`
+3. Le site sera disponible à `https://bjstrategy.app/`
 
 ## Licence
 

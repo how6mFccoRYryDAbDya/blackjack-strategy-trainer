@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://how6mFccoRYryDAbDya.github.io/blackjack-strategy-trainer/sitemap.xml
+Sitemap: https://bjstrategy.app/sitemap.xml
